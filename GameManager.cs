@@ -43,6 +43,7 @@ public class GameManager : MonoBehaviour
         lives = 3;
         buttonsActivated = 0;
         gateOpen = false;
+        timer = 35f;
         textButtons.text = "Buttons Activated "+ buttonsActivated + "/3";
         textLives.text = "Lives: " + lives;
         textTimer.text = "Timer: " + timer.ToString("F2");
@@ -51,13 +52,15 @@ public class GameManager : MonoBehaviour
 
     void Update()
     {
-        timer += Time.deltaTime;
+        timer -= Time.deltaTime;
         textTimer.text = "Timer: " + timer.ToString("F2");
 
-        if (timer == 4.0f)
+        if (timer <= 0)
         {
             timerRanOut = true;
+            timer = 0;
             SceneManager.LoadScene("Feedback");
+
 
         }
 

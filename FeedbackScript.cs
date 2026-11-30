@@ -7,17 +7,29 @@ public class FeedbackScript : MonoBehaviour
     public TMP_Text reasonText;
     public TMP_Text TimerText;
     public TMP_Text score;
-
-    public GameManager timer;
+    public static FeedbackScript instance;
     public GameManager lives;
 
+        private void Awake()
+    {
+        if (instance == null)
+        {
+            instance = this;
+            DontDestroyOnLoad(gameObject);
+        }
+
+        else
+        {
+            Destroy(gameObject);
+        }
+    }
     void Start()
     {
         if (GameManager.instance.timerRanOut)
         {
             reasonText.text = "Timer ran out!";
             WinText.text = "You Lose!";
-            TimerText.text = "Time: " + GameManager.instance.timer.ToString("F2");
+            TimerText.text = "Time: 0.00 ";
             score.text = "Score: " + GameManager.instance.buttonsActivated + "/3";
         }
 
